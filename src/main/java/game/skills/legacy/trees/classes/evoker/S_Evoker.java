@@ -3,8 +3,8 @@ package game.skills.legacy.trees.classes.evoker;
 import framework.Logger;
 import framework.connector.ConnectionPayload;
 import game.skills.Skill;
-import game.skills.legacy.logic.DamageMode;
-import game.skills.legacy.logic.DamageType;
+import game.skills.logic.DamageMode;
+import game.skills.logic.DamageType;
 import utils.MyMaths;
 
 public class S_Evoker extends Skill {

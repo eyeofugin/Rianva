@@ -5,7 +5,7 @@ import framework.connector.ConnectionPayload;
 import game.libraries.EffectLibrary;
 import game.effects.hero.Trophy;
 import game.skills.Skill;
-import game.skills.legacy.logic.Stat;
+import game.skills.logic.Stat;
 import utils.MyMaths;
 import utils.Utils;
 

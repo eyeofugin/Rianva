@@ -2,20 +2,18 @@ package game.effects.status;
 
 import framework.connector.ConnectionPayload;
 import game.effects.Effect;
-import game.skills.legacy.logic.DamageMode;
-import game.skills.legacy.logic.DamageType;
-import game.skills.legacy.trees.races.S_Unlife;
+import game.effects.stat.Brittle;
 
 public class Blight extends Effect {
   public void onDamage(ConnectionPayload pl) {
-    if (!used) {
-      used = true;
-      if (this.hero.hasSkill(S_Unlife.class)) {
-        this.hero.percentageHeal((int) keyValues.get("BlightDmgPercentage"), this.origin, null, this, null, false);
-      } else {
-        this.hero.percentageDamage(
-                (int) keyValues.get("BlightDmgPercentage"), DamageType.DARK, DamageMode.EFFECT, this.origin, null, this, null, 0);
-      }
+    this.addStack();
+  }
+  @Override
+  public void addStacks(int amount) {
+    this.stacks += amount;
+    if (this.stacks == (int) this.keyValues.get("MaxStack")) {
+      this.hero.energy((int) keyValues.get("NrgLoss"), null, null, this, null, false);
+      this.stacks = 0;
     }
   }
 }

@@ -3,7 +3,7 @@ package game.skills.legacy.trees.classes.flora;
 import framework.Logger;
 import framework.connector.ConnectionPayload;
 import game.skills.Skill;
-import game.skills.legacy.logic.TargetType;
+import game.skills.logic.TargetType;
 
 public class S_LifeBlossom extends Skill {
     public void castChange(ConnectionPayload pl) {

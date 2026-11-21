@@ -6,7 +6,7 @@ import game.libraries.EffectLibrary;
 import game.effects.status.Immunity;
 import game.effects.status.Protected;
 import game.skills.Skill;
-import game.skills.legacy.logic.Stat;
+import game.skills.logic.Stat;
 import utils.Utils;
 
 public class S_Medic extends Skill {

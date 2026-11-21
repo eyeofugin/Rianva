@@ -4,9 +4,10 @@ import framework.connector.ConnectionPayload;
 import game.effects.Effect;
 import game.libraries.EffectLibrary;
 import game.effects.stat.Brittle;
-import game.skills.legacy.logic.DamageMode;
-import game.skills.legacy.logic.DamageType;
+import game.skills.logic.DamageMode;
+import game.skills.logic.DamageType;
 import game.skills.legacy.trees.races.S_BornInFlames;
+import utils.MyMaths;
 
 public class Burning extends Effect {
 
@@ -32,6 +33,11 @@ public class Burning extends Effect {
     }
     this.addStack();
   }
+
+  public void statChange(ConnectionPayload pl) {
+    pl.value = MyMaths.percentageOf(100 - (int) keyValues.get("Percentage"), pl.value);
+  }
+
 
   @Override
   public void addStacks(int amount) {

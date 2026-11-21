@@ -1,5 +1,6 @@
 package utils;
 
+import java.lang.reflect.Array;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
@@ -24,6 +25,11 @@ public class CollectionUtils {
 
     return iterator.next();
   }
+
+  public static boolean isEmpty(Object array) {
+    return array == null || Array.getLength(array) == 0;
+  }
+
   public static boolean isNotEmpty(List<?> list) {
     if (list == null) {
       return false;

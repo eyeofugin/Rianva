@@ -4,7 +4,7 @@ import game.effects.Effect;
 import game.entities.Hero;
 import game.objects.EquipmentType;
 import game.skills.Skill;
-import game.skills.legacy.logic.*;
+import game.skills.logic.*;
 import utils.CollectionUtils;
 
 import java.util.List;

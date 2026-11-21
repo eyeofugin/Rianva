@@ -2,16 +2,16 @@ package game.effects.globals;
 
 import framework.connector.ConnectionPayload;
 import game.effects.Effect;
+import utils.MyMaths;
 
 public class GloriousDay extends Effect {
 
   public void healChanges(ConnectionPayload pl) {
-    double newHeal = pl.heal *  (double)keyValues.get("Heal");
-    pl.heal = (int) newHeal;
+    pl.heal = MyMaths.percentageOf(100 + (int) keyValues.get("Heal"), pl.heal);
   }
 
   public void shieldChanges(ConnectionPayload pl) {
-    double newShield = pl.shield * (double)keyValues.get("Shield");
-    pl.shield = (int) newShield;
+    pl.shield = MyMaths.percentageOf(100 + (int) keyValues.get("Shield"), pl.shield);
+
   }
 }

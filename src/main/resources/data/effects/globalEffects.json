@@ -11,11 +11,16 @@
         "topicName": "END_OF_ROUND",
         "methodName": "endOfRound",
         "trigger": {}
+      },
+      {
+        "topicName": "DMG_CHANGES_MULT",
+        "methodName": "dmgChanges",
+        "trigger": {}
       }
     ],
-    "subTypes": [
-      "COSMIC"
-    ]
+    "keyValues": {
+      "DmgMult": 20
+    }
   },
   "Darkness": {
     "name": "Darkness",
@@ -29,14 +34,22 @@
         "topicName": "CAST_CHANGE",
         "methodName": "accChange",
         "trigger": {}
+      },
+      {
+        "topicName": "DMG_CHANGES_MULT",
+        "methodName": "dmgChanges",
+        "trigger": {
+          "skillNotNull": true
+        }
       }
     ],
     "keyValues": {
-      "AccuracyMinus": 15
+      "AccuracyMinus": 15,
+      "DamageMinus": 15
     }
   },
   "ScorchingSun": {
-    "name": "Scorching Sun",
+    "name": "Scorching Star",
     "iconString": "HEA",
     "description": "Description",
     "stackable": false,
@@ -57,10 +70,11 @@
             "objects": ["FROST"]
           }
         }
+      },
+      {
+        "topicName": "ENERGY_CHANGES_MULT",
+        "methodName": "energyChangesMult"
       }
-    ],
-    "subTypes": [
-      "HEAT"
     ]
   },
   "GloriousDay": {
@@ -83,83 +97,9 @@
       }
     ],
     "keyValues":{
-      "Shield": 1.25,
-      "Heal": 1.25
-    },
-    "subTypes": [
-      "COSMIC"
-    ]
-  },
-  "PoisonGasses": {
-    "name": "Poison Gasses",
-    "iconString": "HEA",
-    "description": "Description",
-    "stackable": false,
-    "durability": "TIME",
-    "type": "ARENA",
-    "subscriptions": [
-      {
-        "topicName": "END_OF_ROUND",
-        "methodName": "endOfRound",
-        "trigger": {}
-      }
-    ],
-    "subTypes": [
-      "TOXIC"
-    ]
-  },
-  "Snowstorm": {
-    "name": "Snowstorm",
-    "iconString": "HEA",
-    "description": "Description",
-    "stackable": false,
-    "durability": "TIME",
-    "type": "ARENA",
-    "subscriptions": [
-      {
-        "topicName": "CAST_CHANGE",
-        "methodName": "accChange",
-        "trigger": {}
-      },
-      {
-        "topicName": "EFFECT_FAILURE",
-        "methodName": "effectFailure",
-        "trigger": {
-          "effects": {
-            "boolLogic": "ALL_OF",
-            "objects": ["Burn"]
-          }
-        }
-      },
-      {
-        "topicName": "END_OF_ROUND",
-        "methodName": "endOfRound",
-        "trigger": {}
-      }
-    ],
-    "subTypes": [
-      "COLD"
-    ]
-  },
-  "Storm": {
-    "name": "Storm",
-    "iconString": "HEA",
-    "description": "Description",
-    "stackable": false,
-    "durability": "TIME",
-    "type": "ARENA",
-    "subscriptions": [
-      {
-        "topicName": "DMG_CHANGES",
-        "methodName": "dmgChanges",
-        "trigger": {
-          "dmgTypeIsElemental": true
-        }
-      }
-    ],
-    "subTypes": [
-      "SHOCK"
-    ]
+      "Shield": 100,
+      "Heal": 100
+    }
   },
   "Eclipse": {
     "name": "Eclipse",
@@ -175,8 +115,31 @@
         "trigger": {}
       }
     ],
-    "subTypes": [
-      "COSMIC"
-    ]
+    "keyValues": {
+      "CdReduction": 1
+    }
+  },
+  "RedDwarf": {
+    "name": "RedDwarf",
+    "iconString": "HEA",
+    "description": "Description",
+    "stackable": false,
+    "durability": "TIME",
+    "type": "ARENA",
+    "subscriptions": [
+      {
+        "topicName": "DMG_CHANGES_MULT",
+        "methodName": "dmgChangesMult",
+        "trigger": {}
+      },
+      {
+        "topicName": "START_OF_ROUND",
+        "methodName": "startOfRound",
+        "trigger": {}
+      }
+    ],
+    "keyValues": {
+      "CdReduction": 1
+    }
   }
 }

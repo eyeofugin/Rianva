@@ -31,11 +31,11 @@ public class StateManager {
     this.memory = engine.memory;
     Libraries.init();
 //    dungeonDraft();
-    dev();
+//    dev();
 //    heroBuilder();
 //    pvpDraft();
 //    this.memory = new Memory(GameMode.PVP);
-//    arena();
+    arena();
 //    abilityGlossary();
   }
 
@@ -59,29 +59,29 @@ public class StateManager {
     this.scenes.add(arena);
   }
 
-  //    private void dungeonDraft() {
-  //        HeroTeam dungeonTeam = new HeroTeam(1, new Hero[0], 1);
-  //        this.engine.memory = new Memory(GameMode.DUNGEON);
-  //        this.engine.memory.dungeonTeam = dungeonTeam;
-  //
-  //        this.draft = new Draft(this.engine);
-  //        draft.setActive(true);
-  //        this.activeSceneId = DRAFT;
-  //        this.scenes.add(draft);
-  //
-  //    }
-  //    private void draft() {
-  //        HeroTeam left = new HeroTeam(1,new Hero[0], 1);
-  //        HeroTeam right = DraftBuilder.getRandomTeam(-1, 2);
-  //
-  //        this.engine.memory = new Memory(GameMode.PVP);
-  //        this.engine.memory.teams = new HeroTeam[]{left, right};
-  //
-  //        this.draft = new Draft(this.engine);
-  //        draft.setActive(true);
-  //        this.activeSceneId = DRAFT;
-  //        this.scenes.add(draft);
-  //    }
+//      private void dungeonDraft() {
+//          HeroTeam dungeonTeam = new HeroTeam(1, new Hero[0], 1);
+//          this.engine.memory = new Memory(GameMode.DUNGEON);
+//          this.engine.memory.dungeonTeam = dungeonTeam;
+//
+//          this.draft = new Draft(this.engine);
+//          draft.setActive(true);
+//          this.activeSceneId = DRAFT;
+//          this.scenes.add(draft);
+//
+//      }
+//      private void draft() {
+//          HeroTeam left = new HeroTeam(1,new Hero[0], 1);
+//          HeroTeam right = DraftBuilder.getRandomTeam(-1, 2);
+//
+//          this.engine.memory = new Memory(GameMode.PVP);
+//          this.engine.memory.teams = new HeroTeam[]{left, right};
+//
+//          this.draft = new Draft(this.engine);
+//          draft.setActive(true);
+//          this.activeSceneId = DRAFT;
+//          this.scenes.add(draft);
+//      }
 
   private void heroBuilder() {
     HeroBuilderTest state  = new HeroBuilderTest(this.memory);

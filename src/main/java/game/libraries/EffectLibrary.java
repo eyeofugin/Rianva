@@ -2,7 +2,7 @@ package game.libraries;
 
 import game.effects.Effect;
 import game.effects.EffectDTO;
-import game.skills.legacy.logic.Condition;
+import game.skills.logic.Condition;
 import utils.CollectionUtils;
 import utils.FileWalker;
 
@@ -18,13 +18,13 @@ public class EffectLibrary {
   private static Map<String, EffectDTO> statusEffectsDTOs = new HashMap<>();
 
   public static void init() {
-    Map<String, String> heroEffectJson = FileWalker.loadJsonMap("data/effects/heroEffects.json");
+    Map<String, String> heroEffectJson = FileWalker.loadJsonMap("data/old/heroEffects.json");
     heroEffectDTOs = loadDTOMap(heroEffectJson);
     Map<String, String> globalEffectJson = FileWalker.loadJsonMap("data/effects/globalEffects.json");
     globalEffectDTOs = loadDTOMap(globalEffectJson);
     Map<String, String> fieldEffectJson = FileWalker.loadJsonMap("data/effects/fieldEffects.json");
     fieldEffectDTOs = loadDTOMap(fieldEffectJson);
-    Map<String, String> statEffectsJson = FileWalker.loadJsonMap("data/effects/statEffects.json");
+    Map<String, String> statEffectsJson = FileWalker.loadJsonMap("data/old/statEffects.json");
     statEffectsDTOs = loadDTOMap(statEffectsJson);
     Map<String, String> statusEffectsJson = FileWalker.loadJsonMap("data/effects/statusEffects.json");
     statusEffectsDTOs = loadDTOMap(statusEffectsJson);

@@ -1,6 +1,6 @@
 package game.entities;
 
-import game.skills.legacy.logic.Stat;
+import game.skills.logic.Stat;
 
 public class Multiplier {
   public Stat prof;

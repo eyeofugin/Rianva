@@ -3,7 +3,7 @@ package framework.resources;
 import framework.Property;
 import framework.graphics.text.Color;
 import game.effects.hero.Marked;
-import game.skills.legacy.logic.Stat;
+import game.skills.logic.Stat;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;

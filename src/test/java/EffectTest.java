@@ -9,9 +9,9 @@ import game.entities.Hero;
 import game.entities.HeroTeam;
 import game.libraries.EffectLibrary;
 import game.libraries.SkillLibrary;
-import game.skills.legacy.logic.DamageMode;
-import game.skills.legacy.logic.DamageType;
-import game.skills.legacy.logic.Stat;
+import game.skills.logic.DamageMode;
+import game.skills.logic.DamageType;
+import game.skills.logic.Stat;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

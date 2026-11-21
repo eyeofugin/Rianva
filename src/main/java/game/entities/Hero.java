@@ -22,9 +22,9 @@ import game.libraries.*;
 import game.effects.status.*;
 import game.objects.Equipment;
 import game.skills.Skill;
-import game.skills.legacy.logic.*;
 import game.skills.legacy.trees.genericskills.S_Boots;
 import game.skills.legacy.trees.genericskills.S_Skip;
+import game.skills.logic.*;
 import utils.CollectionUtils;
 import utils.MyMaths;
 import utils.Utils;
@@ -638,6 +638,7 @@ public class Hero extends GUIElement {
 
   public void endOfTurn() {
     Logger.logLn("endOfTurn()");
+    trigger_endOfTurn();
     regain();
     tickEffects();
     cleanUpEffect();
@@ -645,15 +646,12 @@ public class Hero extends GUIElement {
       return;
     }
     cacheStats();
-    trigger_endOfTurn();
   }
 
   public void regain() {
     Logger.logLn("regain()");
     int heal = getStat(Stat.LIFE_REGAIN);
-    if (!(this.hasPermanentEffect(Bleeding.class))) {
-      heal(heal, this, null, null, null, true);
-    }
+    heal(heal, this, null, null, null, true);
     if (this.secondaryResource != null && this.secondaryResource.equals(Stat.ENERGY)) {
       energy(this.getStat(Stat.ENERGY_REGAIN), this, null, null, null, true);
     }

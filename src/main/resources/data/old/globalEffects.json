@@ -1,0 +1,216 @@
+{
+  "AetherWinds": {
+    "name": "Starry Night",
+    "iconString": "SPE",
+    "description": "Description",
+    "stackable": false,
+    "durability": "TIME",
+    "type": "ARENA",
+    "subscriptions": [
+      {
+        "topicName": "END_OF_ROUND",
+        "methodName": "endOfRound",
+        "trigger": {}
+      },
+      {
+        "topicName": "DMG_CHANGES_MULT",
+        "methodName": "dmgChanges",
+        "trigger": {}
+      }
+    ],
+    "keyValues": {
+      "DmgMult": 20
+    }
+  },
+  "Darkness": {
+    "name": "Darkness",
+    "iconString": "HEA",
+    "description": "Description",
+    "stackable": false,
+    "durability": "TIME",
+    "type": "ARENA",
+    "subscriptions": [
+      {
+        "topicName": "CAST_CHANGE",
+        "methodName": "accChange",
+        "trigger": {}
+      },
+      {
+        "topicName": "DMG_CHANGES_MULT",
+        "methodName": "dmgChanges",
+        "trigger": {
+          "skillNotNull": true
+        }
+      }
+    ],
+    "keyValues": {
+      "AccuracyMinus": 15,
+      "DamageMinus": 15
+    }
+  },
+  "ScorchingSun": {
+    "name": "Scorching Star",
+    "iconString": "HEA",
+    "description": "Description",
+    "stackable": false,
+    "durability": "TIME",
+    "type": "ARENA",
+    "subscriptions": [
+      {
+        "topicName": "EFFECT_DMG_CHANGES",
+        "methodName": "effectDmgChanges",
+        "trigger": {}
+      },
+      {
+        "topicName": "EFFECT_FAILURE",
+        "methodName": "effectFailure",
+        "trigger": {
+          "effects": {
+            "boolLogic": "ALL_OF",
+            "objects": ["FROST"]
+          }
+        }
+      },
+      {
+        "topicName": "ENERGY_CHANGES_MULT",
+        "methodName": "energyChangesMult"
+      }
+    ]
+  },
+  "GloriousDay": {
+    "name": "Glorious Day",
+    "iconString": "HEA",
+    "description": "Description",
+    "stackable": false,
+    "durability": "TIME",
+    "type": "ARENA",
+    "subscriptions": [
+      {
+        "topicName": "HEAL_CHANGES",
+        "methodName": "healChanges",
+        "trigger": {}
+      },
+      {
+        "topicName": "SHIELD_CHANGES",
+        "methodName": "shieldChanges",
+        "trigger": {}
+      }
+    ],
+    "keyValues":{
+      "Shield": 100,
+      "Heal": 100
+    }
+  },
+  "PoisonGasses": {
+    "name": "Poison Gasses",
+    "iconString": "HEA",
+    "description": "Description",
+    "stackable": false,
+    "durability": "TIME",
+    "type": "ARENA",
+    "subscriptions": [
+      {
+        "topicName": "END_OF_ROUND",
+        "methodName": "endOfRound",
+        "trigger": {}
+      }
+    ],
+    "subTypes": [
+      "TOXIC"
+    ]
+  },
+  "Snowstorm": {
+    "name": "Snowstorm",
+    "iconString": "HEA",
+    "description": "Description",
+    "stackable": false,
+    "durability": "TIME",
+    "type": "ARENA",
+    "subscriptions": [
+      {
+        "topicName": "CAST_CHANGE",
+        "methodName": "accChange",
+        "trigger": {}
+      },
+      {
+        "topicName": "EFFECT_FAILURE",
+        "methodName": "effectFailure",
+        "trigger": {
+          "effects": {
+            "boolLogic": "ALL_OF",
+            "objects": ["Burn"]
+          }
+        }
+      },
+      {
+        "topicName": "END_OF_ROUND",
+        "methodName": "endOfRound",
+        "trigger": {}
+      }
+    ],
+    "subTypes": [
+      "COLD"
+    ]
+  },
+  "Storm": {
+    "name": "Storm",
+    "iconString": "HEA",
+    "description": "Description",
+    "stackable": false,
+    "durability": "TIME",
+    "type": "ARENA",
+    "subscriptions": [
+      {
+        "topicName": "DMG_CHANGES",
+        "methodName": "dmgChanges",
+        "trigger": {
+          "dmgTypeIsElemental": true
+        }
+      }
+    ],
+    "subTypes": [
+      "SHOCK"
+    ]
+  },
+  "Eclipse": {
+    "name": "Eclipse",
+    "iconString": "HEA",
+    "description": "Description",
+    "stackable": false,
+    "durability": "TIME",
+    "type": "ARENA",
+    "subscriptions": [
+      {
+        "topicName": "CAST_CHANGE",
+        "methodName": "castChange",
+        "trigger": {}
+      }
+    ],
+    "keyValues": {
+      "CdReduction": 1
+    }
+  },
+  "RedDwarf": {
+    "name": "RedDwarf",
+    "iconString": "HEA",
+    "description": "Description",
+    "stackable": false,
+    "durability": "TIME",
+    "type": "ARENA",
+    "subscriptions": [
+      {
+        "topicName": "DMG_CHANGES_MULT",
+        "methodName": "dmgChangesMult",
+        "trigger": {}
+      },
+      {
+        "topicName": "START_OF_ROUND",
+        "methodName": "startOfRound",
+        "trigger": {}
+      }
+    ],
+    "keyValues": {
+      "CdReduction": 1
+    }
+  }
+}

@@ -6,7 +6,7 @@ import game.effects.Effect;
 import game.effects.hero.Enraged;
 import game.entities.Hero;
 import game.skills.Skill;
-import game.skills.legacy.logic.TargetType;
+import game.skills.logic.TargetType;
 import utils.Utils;
 
 import java.util.List;

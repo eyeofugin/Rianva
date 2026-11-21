@@ -4,7 +4,7 @@ import framework.Logger;
 import framework.connector.ConnectionPayload;
 import game.effects.hero.Enraged;
 import game.skills.Skill;
-import game.skills.legacy.logic.Stat;
+import game.skills.logic.Stat;
 import utils.MyMaths;
 import utils.Utils;
 

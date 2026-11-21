@@ -1,41 +1,22 @@
-package game.skills.changeeffects.effects.other;
+package game.effects.status;
 
-import framework.connector.Connection;
-import framework.connector.Connector;
-import framework.connector.payloads.CanPerformPayload;
-import game.skills.logic.Effect;
+import framework.connector.ConnectionPayload;
+import game.effects.Effect;
+import game.skills.legacy.logic.TargetType;
 
 public class Threatening extends Effect {
 
-    public static String ICON_STRING = "THR";
-    public Threatening(int turns) {
-        this.turns = turns;
-        this.iconString = ICON_STRING;
-        this.name = "Threatening";
-        this.stackable = false;
-        this.description = "Must be the target of single target skills.";
-        this.type = ChangeEffectType.BUFF;
-    }
-    public static String getStaticIconString() {
-        return "[" + ICON_STRING + "]";
-    }
-    @Override
-    public Effect getNew() {
-        return new Threatening(this.turns);
-    }
+  public void canPerformCheck(ConnectionPayload pl) {
+    pl.failure = pl.failure || performFail(pl);
+  }
 
-    @Override
-    public void addSubscriptions() {
-        Connector.addSubscription(Connector.CAN_PERFORM, new Connection(this, CanPerformPayload.class, "canPerform"));
+  private boolean performFail(ConnectionPayload pl) {
+    if (this.hero.isAlly(pl.caster)) {
+      return false;
     }
-
-//    public void canPerform(CanPerformPayload pl) {
-//        if (pl.skill.hero.isTeam2() != this.hero.isTeam2()
-//                && pl.skill.getTargetType().equals(TargetType.SINGLE)
-//                && pl.targetPositions[0] != this.hero.getPosition()
-//                && pl.success) {
-//            pl.success = Arrays.stream(pl.skill.possibleTargetPositions).noneMatch(i->i == this.hero.getPosition());
-//        }
-//    }
-
+    return (TargetType.SINGLE.equals(pl.skill.getTargetType())
+            || TargetType.SINGLE_OTHER.equals(pl.skill.getTargetType()))
+        && pl.targetPositions.length == 1
+        && pl.targetPositions[0] != this.hero.getPosition();
+  }
 }

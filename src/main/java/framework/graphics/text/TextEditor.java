@@ -1,7 +1,7 @@
 package framework.graphics.text;
 
 import framework.Property;
-import game.skills.legacy.logic.Stat;
+import game.skills.logic.Stat;
 
 import java.util.*;
 

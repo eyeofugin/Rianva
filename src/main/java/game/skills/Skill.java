@@ -17,7 +17,7 @@ import game.entities.Hero;
 import game.entities.Multiplier;
 import game.libraries.SkillLibrary;
 import game.objects.Equipment;
-import game.skills.legacy.logic.*;
+import game.skills.logic.*;
 import utils.CollectionUtils;
 import utils.MyMaths;
 import utils.Utils;
@@ -25,7 +25,8 @@ import utils.Utils;
 import java.lang.reflect.InvocationTargetException;
 import java.util.*;
 
-public class Skill implements Subscriber {
+public class Skill implements
+        Subscriber {
 
   private static int counter;
   public int id;
@@ -336,12 +337,16 @@ public class Skill implements Subscriber {
         } else {
           if (arenaTarget.hasPermanentEffect(Protected.class) && !arenaTarget.isAlly(this.hero)) {
             Logger.logLn(arenaTarget.getName() + " is shielded!");
+            Effect prot = arenaTarget.getPermanentEffect(Protected.class);
+            prot.used = true;
             this.hero.arena.logCard.addToLog(arenaTarget.getName() + " is shielded!");
             return;
           }
           if (arenaTarget.hasPermanentEffect(Guarded.class) && !arenaTarget.isAlly(this.hero)) {
             Logger.logLn(arenaTarget.getName() + " is guarded!");
-            arenaTarget = arenaTarget.getPermanentEffect(Guarded.class).origin;
+            Effect guarded = arenaTarget.getPermanentEffect(Guarded.class);
+            guarded.used = true;
+            arenaTarget = guarded.origin;
           }
           int evasion = arenaTarget.getStat(Stat.DODGE);
           if (this.cannotMiss || MyMaths.success(this.accuracy - evasion)) {
@@ -601,6 +606,10 @@ public class Skill implements Subscriber {
     return this.tags.contains(SkillTag.PASSIVE);
   }
 
+  public boolean isPrimary() {
+    return this.tags.contains(SkillTag.PRIMARY);
+  }
+
   public List<Effect> getEffects() {
     return effects;
   }
@@ -659,6 +668,10 @@ public class Skill implements Subscriber {
 
   public void setDodgeCost(Integer dodgeCost) {
     this.dodgeCost = dodgeCost;
+  }
+
+  public void addMove(int move) {
+    this.move += move;
   }
 
   public int getManaCost() {

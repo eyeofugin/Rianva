@@ -1,0 +1,434 @@
+{
+  "Advantage": {
+    "name": "Advantage",
+    "iconString": "ADV",
+    "description": "Description",
+    "stackable": false,
+    "durability": "ONCE",
+    "type": "STATUS",
+    "subscriptions": [
+      {
+        "topicName": "DMG_CHANGES_MULT",
+        "methodName": "dmgChangesMult",
+        "trigger": {
+          "casterHeroReference": "SAME",
+          "skillNotNull": true
+        }
+      },
+      {
+        "topicName": "DMG_CHANGES_MULT",
+        "methodName": "dmgReceivedChangesMult",
+        "trigger": {
+          "targetHeroReference": "SAME",
+          "skillNotNull": true
+        }
+      }
+    ],
+    "subTypes": [
+      "BUFF"
+    ],
+    "keyValues": {
+      "Change": "25"
+    }
+  },
+  "Immunity": {
+    "name": "Immunity",
+    "iconString": "IMU",
+    "description": "Description",
+    "stackable": false,
+    "durability": "TIME",
+    "type": "STATUS",
+    "subTypes": [
+      "BUFF"
+    ]
+  },
+  "Bleeding": {
+    "name": "Bleeding",
+    "iconString": "BLD",
+    "description": "Description",
+    "stackable": false,
+    "durability": "TIME",
+    "type": "STATUS",
+    "damageType": "NORMAL",
+    "subTypes": [
+      "DEBUFF"
+    ]
+  },
+  "Protected": {
+    "name": "Protected",
+    "iconString": "PRO",
+    "description": "Description",
+    "stackable": false,
+    "durability": "ONCE",
+    "type": "STATUS",
+    "subTypes": [
+      "BUFF"
+    ]
+  },
+  "Stunned": {
+    "name": "Stunned",
+    "iconString": "STN",
+    "description": "Description",
+    "stackable": false,
+    "durability": "ONCE",
+    "type": "STATUS",
+    "subTypes": [
+      "DEBUFF"
+    ]
+  },
+  "Threatening": {
+    "name": "Threatening",
+    "iconString": "THR",
+    "description": "Description",
+    "stackable": false,
+    "durability": "TIME",
+    "type": "STATUS",
+    "subTypes": [
+      "BUFF"
+    ],
+    "subscriptions": [
+      {
+        "topicName": "CAN_PERFORM",
+        "methodName": "canPerformCheck",
+        "trigger": {}
+      }
+    ]
+  },
+  "Leech": {
+    "name": "Leech",
+    "iconString": "LCH",
+    "description": "Description",
+    "stackable": false,
+    "durability": "TIME",
+    "type": "STATUS",
+    "subTypes": [
+      "BUFF"
+    ],
+    "subscriptions": [
+      {
+        "topicName": "DMG_TRIGGER",
+        "methodName": "dmgTrigger",
+        "trigger": {
+          "casterHeroReference": "SAME",
+          "damageModes": {
+            "boolLogic": "ALL_OF",
+            "objects": [
+              "PHYSICAL"
+            ]
+          }
+        }
+      }
+    ],
+    "keyValues": {
+      "EnergyPercentage": 20
+    }
+  },
+  "Lifesteal": {
+    "name": "Lifesteal",
+    "iconString": "LST",
+    "description": "Description",
+    "stackable": false,
+    "durability": "TIME",
+    "type": "STATUS",
+    "subTypes": [
+      "BUFF"
+    ],
+    "subscriptions": [
+      {
+        "topicName": "DMG_TRIGGER",
+        "methodName": "dmgTrigger",
+        "trigger": {
+          "casterHeroReference": "SAME",
+          "damageModes": {
+            "boolLogic": "ALL_OF",
+            "objects": [
+              "PHYSICAL"
+            ]
+          }
+        }
+      }
+    ],
+    "keyValues": {
+      "LifePercentage": 20
+    }
+  },
+  "DoubleStrike": {
+    "name": "DoubleStrike",
+    "iconString": "DST",
+    "description": "Description",
+    "stackable": false,
+    "durability": "TIME",
+    "type": "STATUS",
+    "subTypes": [
+      "BUFF",
+      "ATK_ENHANCE"
+    ],
+    "subscriptions": [
+      {
+        "topicName": "CAST_CHANGE",
+        "methodName": "castChange",
+        "trigger": {
+          "casterHeroReference": "SAME"
+        }
+      }
+    ]
+  },
+  "TrueShot": {
+    "name": "TrueShot",
+    "iconString": "TRS",
+    "description": "Description",
+    "stackable": false,
+    "durability": "TIME",
+    "type": "STATUS",
+    "subTypes": [
+      "BUFF",
+      "ATK_ENHANCE"
+    ],
+    "subscriptions": [
+      {
+        "topicName": "CAST_CHANGE",
+        "methodName": "castChange",
+        "trigger": {
+          "casterHeroReference": "SAME"
+        }
+      }
+    ]
+  },
+  "Guarded": {
+    "name": "Guarded",
+    "iconString": "GRD",
+    "description": "Description",
+    "stackable": false,
+    "durability": "ONCE",
+    "type": "STATUS",
+    "subTypes": [
+      "BUFF"
+    ]
+  },
+  "Frost": {
+    "name": "Frost",
+    "iconString": "FRS",
+    "description": "Description",
+    "stackable": true,
+    "durability": "STACK",
+    "type": "STATUS",
+    "damageType": "COLD",
+    "subTypes": [
+      "DEBUFF",
+      "COLD"
+    ],
+    "subscriptions": [
+      {
+        "topicName": "END_OF_TURN",
+        "methodName": "endOfTurn",
+        "trigger": {}
+      }
+    ],
+    "keyValues": {
+      "FrostEotDmgPercentage": 5,
+      "FrostFinalDmgPercentage": 5,
+      "FrostStackMax": 3,
+      "ShakenTurns": 2
+    },
+    "negates": ["Burning"]
+  },
+  "Burning": {
+    "name": "Burning",
+    "iconString": "BRN",
+    "description": "Description",
+    "stackable": true,
+    "durability": "STACK",
+    "type": "STATUS",
+    "damageType": "HEAT",
+    "subTypes": [
+      "DEBUFF",
+      "HEAT"
+    ],
+    "subscriptions": [
+      {
+        "topicName": "END_OF_TURN",
+        "methodName": "endOfTurn",
+        "trigger": {}
+      }
+    ],
+    "keyValues": {
+      "BurningEotDmgPercentagePerStack": 3,
+      "BurningFinalDmgPercentage": 5,
+      "BurningStackMax": 3,
+      "BrittleTurns": 2
+    },
+    "negates": ["Frost"]
+  },
+  "Blinded": {
+    "name": "Blinded",
+    "iconString": "BLN",
+    "description": "Description",
+    "stackable": false,
+    "durability": "TIME",
+    "type": "STATUS",
+    "damageType": "LIGHT",
+    "subTypes": [
+      "DEBUFF",
+      "LIGHT"
+    ],
+    "subscriptions": [
+      {
+        "topicName": "BASE_STAT_CHANGE",
+        "methodName": "baseStatChange",
+        "trigger": {
+          "targetHeroReference": "SAME",
+          "stats": {
+            "boolLogic": "ALL_OF",
+            "objects": [
+              "ACCURACY"
+            ]
+          }
+        }
+      }
+    ],
+    "keyValues": {
+      "AccuracyMalus": -15
+    }
+  },
+  "Taunted": {
+    "name": "Taunted",
+    "iconString": "TNT",
+    "description": "Description",
+    "stackable": false,
+    "durability": "TIME",
+    "type": "STATUS",
+    "damageType": "MENTAL",
+    "subTypes": [
+      "DEBUFF",
+      "MENTAL"
+    ],
+    "subscriptions": [
+      {
+        "topicName": "CAN_PERFORM",
+        "methodName": "CAN_PERFORM",
+        "trigger": {}
+      }
+    ]
+  },
+  "Immobile": {
+    "name": "Immobile",
+    "iconString": "IMM",
+    "description": "Description",
+    "stackable": false,
+    "durability": "TIME",
+    "type": "STATUS",
+    "subTypes": [
+      "DEBUFF"
+    ],
+    "subscriptions": [
+      {
+        "topicName": "CAN_PERFORM",
+        "methodName": "CAN_PERFORM",
+        "trigger": {}
+      }
+    ]
+  },
+  "Poisoned": {
+    "name": "Poisoned",
+    "iconString": "POI",
+    "description": "Description",
+    "stackable": true,
+    "durability": "STACK",
+    "type": "STATUS",
+    "damageType": "TOXIC",
+    "subTypes": [
+      "DEBUFF",
+      "TOXIC"
+    ],
+    "subscriptions": [
+      {
+        "topicName": "END_OF_TURN",
+        "methodName": "endOfTurn",
+        "trigger": {}
+      }
+    ],
+    "keyValues": {
+      "PoisonEotDmgPercentagePerStack": 1
+    }
+  },
+  "Dazed": {
+    "name": "Dazed",
+    "iconString": "DZD",
+    "description": "Description",
+    "stackable": false,
+    "durability": "TIME",
+    "type": "STATUS",
+    "subTypes": [
+      "DEBUFF"
+    ],
+    "subscriptions": [
+      {
+        "topicName": "CAST_CHANGE",
+        "methodName": "castChange",
+        "trigger": {
+          "casterHeroReference": "SAME",
+          "skillTags": {
+            "boolLogic": "NONE_OF",
+            "objects": [
+              "PRIMARY",
+              "PASSIVE"
+            ]
+          }
+        }
+      }
+    ],
+    "keyValues": {
+      "DazedCdMalus": 1
+    }
+  },
+  "Shocked": {
+    "name": "Shocked",
+    "iconString": "SKD",
+    "description": "Description",
+    "stackable": true,
+    "durability": "STACK",
+    "type": "STATUS",
+    "damageType": "SHOCK",
+    "subTypes": [
+      "DEBUFF",
+      "SHOCK"
+    ],
+    "subscriptions": [
+      {
+        "topicName": "DMG_TRIGGER",
+        "methodName": "onDamage",
+        "trigger": {
+          "targetHeroReference": "SAME"
+        }
+      }
+    ],
+    "keyValues": {
+      "ShockedMaxStack": 3
+    }
+  },
+  "Blight": {
+    "name": "Blight",
+    "iconString": "BLG",
+    "description": "Description",
+    "stackable": false,
+    "durability": "TIME",
+    "type": "STATUS",
+    "damageType": "DARK",
+    "subTypes": [
+      "DEBUFF",
+      "DARK"
+    ],
+    "subscriptions": [
+      {
+        "topicName": "DMG_TRIGGER",
+        "methodName": "onDamage",
+        "trigger": {
+          "targetHeroReference": "SAME"
+        }
+      }
+    ],
+    "keyValues": {
+      "BlightDmgPercentage": 5
+    }
+  }
+}

@@ -8,9 +8,28 @@
     ],
     "subscriptions": [
       {
-
-
+        "topicName": "CAST_CHANGE",
+        "methodName": "castChange",
+        "trigger": {
+          "casterHeroReference": "SAME",
+          "casterEffects": {
+            "boolLogic": "SOME_OF",
+            "objects": [      {
+              "className": "game.effects.hero.Advantage"
+            }
+            ]
+          },
+          "skillTags": {
+            "boolLogic": "SOME_OF",
+            "objects": [
+              "PRIMARY"
+            ]
+          }
+        }
       }
-    ]
+    ],
+    "keyValues": {
+      "Move": 2
+    }
   }
 }

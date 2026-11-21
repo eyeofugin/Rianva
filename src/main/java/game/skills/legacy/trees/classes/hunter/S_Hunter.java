@@ -3,7 +3,7 @@ package game.skills.legacy.trees.classes.hunter;
 import framework.Logger;
 import framework.connector.ConnectionPayload;
 import game.libraries.EffectLibrary;
-import game.effects.hero.Advantage;
+import game.effects.status.Advantage;
 import game.effects.hero.Marked;
 import game.entities.Hero;
 import game.skills.Skill;

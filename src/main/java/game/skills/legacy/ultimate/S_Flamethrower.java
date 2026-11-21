@@ -2,7 +2,7 @@ package game.skills.legacy.ultimate;
 
 import framework.connector.ConnectionPayload;
 import game.skills.Skill;
-import game.skills.legacy.logic.TargetType;
+import game.skills.logic.TargetType;
 
 public class S_Flamethrower extends Skill {
 

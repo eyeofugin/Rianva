@@ -16,6 +16,7 @@ public class Eclipse extends Effect {
         increase(effect);
       }
     }
+    pl.skill.setMaxCd(pl.skill.getMaxCd() - (int) keyValues.get("CdReduction"));
   }
 
   private void increase(Effect effect) {

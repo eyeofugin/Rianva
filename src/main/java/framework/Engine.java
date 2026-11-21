@@ -30,7 +30,6 @@ public class Engine extends JPanel implements Runnable {
   Sound music = new Sound();
   Sound effect = new Sound();
   boolean test = false;
-  public static boolean redraw = true;
 
   public Engine(JFrame window) {
     setPreferredSize(new Dimension(X * multiplier, Y * multiplier));
@@ -89,13 +88,10 @@ public class Engine extends JPanel implements Runnable {
     g.drawImage(image, 0, 0, getWidth(), getHeight(), null);
     g.dispose();
     paint(g);
-    redraw = false;
   }
 
   private void paintP(int[] p) {
-    for (int i = 0; i < pixels.length; i++) {
-      pixels[i] = p[i];
-    }
+      System.arraycopy(p, 0, pixels, 0, pixels.length);
   }
 
   public void playMusic(int i) {
@@ -152,7 +148,6 @@ public class Engine extends JPanel implements Runnable {
     @Override
     public void keyPressed(KeyEvent e) {
       int code = e.getKeyCode();
-      redraw = true;
       if (code == KeyEvent.VK_W) {
         if (!upPressed) {
           _upPressed = true;

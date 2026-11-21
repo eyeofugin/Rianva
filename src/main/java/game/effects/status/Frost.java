@@ -4,27 +4,24 @@ import framework.connector.ConnectionPayload;
 import game.effects.Effect;
 import game.libraries.EffectLibrary;
 import game.effects.stat.Shaken;
-import game.skills.legacy.logic.DamageMode;
-import game.skills.legacy.logic.DamageType;
+import utils.MyMaths;
 
 public class Frost extends Effect {
 
-  public void endOfTurn(ConnectionPayload pl) {
-    this.hero.percentageDamage(
-        (int) keyValues.get("FrostEotDmgPercentage"), DamageType.COLD, DamageMode.EFFECT, this.origin, null, this, null, 0);
+  public void onDamage(ConnectionPayload pl) {
     addStack();
+  }
+
+  public void statChange(ConnectionPayload pl) {
+    pl.value = MyMaths.percentageOf(100 - (int) keyValues.get("Percentage"), pl.value);
   }
 
   @Override
   public void addStacks(int amount) {
-    this.stacks += amount;
-    if (this.stacks == (int) this.keyValues.get("FrostStackMax")) {
-      this.hero.percentageDamage(
-          (int) keyValues.get("FrostFinalDmgPercentage"),DamageType.COLD, DamageMode.EFFECT, this.origin, null, this, null, 0);
-      this.hero.addEffect(
-          EffectLibrary.getEffect(Shaken.class.getName(), -1, (int) keyValues.get("ShakenTurns"), null),
-          this.origin);
-      this.stacks = 0;
+    stacks += amount;
+    if (stacks == (int) keyValues.get("MaxStack")) {
+      hero.addEffect(EffectLibrary.getEffect(Stunned.class.getName(), 0, 0, null), null);
+      stacks = 0;
     }
   }
 }

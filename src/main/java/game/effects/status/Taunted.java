@@ -2,7 +2,6 @@ package game.effects.status;
 
 import framework.connector.ConnectionPayload;
 import game.effects.Effect;
-import game.skills.legacy.logic.SkillTag;
 
 public class Taunted extends Effect {
   public void canPerformCheck(ConnectionPayload pl) {
@@ -10,6 +9,6 @@ public class Taunted extends Effect {
   }
 
   private boolean performFail(ConnectionPayload pl) {
-    return this.hero.equals(pl.caster) && !pl.skill.tags.contains(SkillTag.PRIMARY);
+    return !pl.target.equals(origin);
   }
 }

@@ -12,4 +12,8 @@ public class ScorchingSun extends Effect {
   public void effectFailure(ConnectionPayload pl) {
     pl.failure = true;
   }
+
+  public void energyChangesMult(ConnectionPayload pl) {
+    pl.value *= 0;
+  }
 }

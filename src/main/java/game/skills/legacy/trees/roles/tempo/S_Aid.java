@@ -1,7 +1,7 @@
 package game.skills.legacy.trees.roles.tempo;
 
 import game.skills.Skill;
-import game.skills.legacy.logic.Stat;
+import game.skills.logic.Stat;
 import utils.MyMaths;
 
 public class S_Aid extends Skill {

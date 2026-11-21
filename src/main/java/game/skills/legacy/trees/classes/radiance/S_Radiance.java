@@ -3,10 +3,10 @@ package game.skills.legacy.trees.classes.radiance;
 import framework.Logger;
 import framework.connector.ConnectionPayload;
 import game.libraries.EffectLibrary;
-import game.effects.hero.Advantage;
+import game.effects.status.Advantage;
 import game.effects.status.Blinded;
 import game.skills.Skill;
-import game.skills.legacy.logic.Condition;
+import game.skills.logic.Condition;
 
 public class S_Radiance extends Skill {
   public void castChange(ConnectionPayload pl) {

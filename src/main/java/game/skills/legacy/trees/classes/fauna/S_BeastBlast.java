@@ -2,9 +2,8 @@ package game.skills.legacy.trees.classes.fauna;
 
 import framework.Logger;
 import framework.connector.ConnectionPayload;
-import game.effects.hero.*;
 import game.skills.Skill;
-import game.skills.legacy.logic.DamageType;
+import game.skills.logic.DamageType;
 
 public class S_BeastBlast extends Skill {
     public void castChange(ConnectionPayload pl) {

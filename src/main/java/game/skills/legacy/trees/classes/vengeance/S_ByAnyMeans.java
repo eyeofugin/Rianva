@@ -4,8 +4,8 @@ import framework.Logger;
 import framework.connector.ConnectionPayload;
 import game.entities.Hero;
 import game.skills.Skill;
-import game.skills.legacy.logic.DamageMode;
-import game.skills.legacy.logic.DamageType;
+import game.skills.logic.DamageMode;
+import game.skills.logic.DamageType;
 import utils.MyMaths;
 import utils.Utils;
 

@@ -17,8 +17,8 @@ import game.effects.status.Stunned;
 import game.entities.Hero;
 import game.entities.HeroTeam;
 import game.skills.Skill;
-import game.skills.legacy.logic.Stat;
-import game.skills.legacy.logic.TargetType;
+import game.skills.logic.Stat;
+import game.skills.logic.TargetType;
 import utils.MyMaths;
 
 import java.lang.reflect.Method;
