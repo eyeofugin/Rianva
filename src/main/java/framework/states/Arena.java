@@ -370,6 +370,12 @@ public class Arena extends State {
     return this.globalEffect != null && this.globalEffect.getClass().equals(darknessClass);
   }
 
+  public boolean hasFieldEffect(int position) {
+    return !fieldEffects.stream()
+            .filter(fe -> fe.position == position)
+            .toList()
+            .isEmpty();
+  }
   public void addFieldEffect(int position, Effect effect, Hero caster) {
     Logger.log("Attempt field effect: " + effect.getName());
     if (trigger_effectFailure(effect, caster, getAtPosition(position))) {

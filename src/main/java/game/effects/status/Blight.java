@@ -2,7 +2,6 @@ package game.effects.status;
 
 import framework.connector.ConnectionPayload;
 import game.effects.Effect;
-import game.effects.stat.Brittle;
 
 public class Blight extends Effect {
   public void onDamage(ConnectionPayload pl) {

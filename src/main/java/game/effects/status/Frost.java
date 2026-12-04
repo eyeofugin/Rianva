@@ -3,7 +3,6 @@ package game.effects.status;
 import framework.connector.ConnectionPayload;
 import game.effects.Effect;
 import game.libraries.EffectLibrary;
-import game.effects.stat.Shaken;
 import utils.MyMaths;
 
 public class Frost extends Effect {

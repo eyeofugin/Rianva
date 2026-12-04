@@ -19,8 +19,6 @@ public class SubscriptionTrigger {
   public HeroReference targetHeroReference;
   public HeroReference casterHeroReference;
   public Boolean samePosition;
-  public Boolean dmgTypeIsElemental;
-  public Boolean statIsElementalDef;
   public Boolean skillNotNull;
   public Boolean equipmentNotNull;
   public Boolean hasEnergyCost;
@@ -29,7 +27,6 @@ public class SubscriptionTrigger {
   public Boolean targetHasStatusBuff;
   public String skillName;
   public ConditionalList<EquipmentType> equipmentTypes;
-  public ConditionalList<DamageType> damageTypes;
   public ConditionalList<DamageMode> damageModes;
   public ConditionalList<Stat> stats;
   public ConditionalList<String> effects;
@@ -43,8 +40,6 @@ public class SubscriptionTrigger {
     return isTargetHeroReferenceMet()
         && isCasterHeroReferenceMet()
         && isSamePositionMet()
-        && dmgTypeIsElementalMet()
-        && statIsElementalDefMet()
         && skillNotNull()
         && equipmentNotNull()
         && equipmentTypeMet()
@@ -52,7 +47,6 @@ public class SubscriptionTrigger {
         && targetHasStatusBuffMet()
         && targetHasStatusDebuffMet()
         && targetHasDebuffMet()
-        && checkDamageTypes()
         && checkDamageMode()
         && checkStat()
         && checkEffects()
@@ -62,14 +56,6 @@ public class SubscriptionTrigger {
         && checkSkillTags()
         && checkSkillName();
   }
-
-  private boolean checkDamageTypes() {
-    if (damageTypes == null) {
-      return true;
-    }
-    return damageTypes.isMet(List.of(pl.damageType));
-  }
-
   private boolean checkSkillName() {
     if (skillName == null) {
       return true;
@@ -216,22 +202,6 @@ public class SubscriptionTrigger {
     return pl.equipment != null;
   }
 
-
-  private boolean statIsElementalDefMet() {
-    if (statIsElementalDef == null) {
-      return true;
-    }
-    return Stat.elementalResistances.contains(pl.stat);
-  }
-
-  private boolean dmgTypeIsElementalMet() {
-    if (dmgTypeIsElemental == null) {
-      return true;
-    }
-    return pl.skill != null
-        && pl.skill.getDamageType() != null
-        && pl.skill.getDamageType().isElemental();
-  }
 
   private boolean isSamePositionMet() {
     if (samePosition == null) {

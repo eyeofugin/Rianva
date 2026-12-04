@@ -14,9 +14,10 @@
           "casterHeroReference": "SAME",
           "casterEffects": {
             "boolLogic": "SOME_OF",
-            "objects": [      {
-              "className": "game.effects.hero.Advantage"
-            }
+            "objects": [
+              {
+                "className": "game.effects.hero.Advantage"
+              }
             ]
           },
           "skillTags": {
@@ -31,5 +32,133 @@
     "keyValues": {
       "Move": 2
     }
+  },
+  "S_GloriousStrike": {
+    "name": "Glorious Strike",
+    "className": "game.skills.heroes.marximus.S_GloriousStrike",
+    "description": "[BOD]% chance to give Disadvantage.",
+    "targetType": "SINGLE",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "PRIMARY"
+    ],
+    "accuracy": 95,
+    "damageMode": "PHYSICAL",
+    "dmgMultipliers": [
+      {
+        "prof": "BODY",
+        "percentage": 0.3
+      }
+    ],
+    "effects": [
+      {
+        "className": "game.effects.status.Disadvantage",
+        "condition": {
+          "successByCasterStat": "BODY"
+        }
+      }
+    ],
+    "possibleCastPositions": [
+      2,3
+    ],
+    "possibleTargetPositions": [
+      4
+    ]
+  },
+  "S_KeepGoing": {
+    "name": "Keep Going",
+    "className": "game.skills.heroes.marximus.S_KeepGoing",
+    "description": "Remove Bleed and Poison. Get Advantage.",
+    "targetType": "SELF",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "PRIMARY"
+    ],
+    "possibleCastPositions": [
+      0,1
+    ],
+    "effects": [
+      {
+        "className": "game.effects.status.Advantage"
+      }
+    ]
+  },
+  "S_Commandante": {
+    "name": "Commandante",
+    "className": "game.skills.heroes.marximus.S_Commandante",
+    "description": "Give Guarded. Advantage? Give targets a copy of all your buffs.",
+    "targetType": "ALL_TARGETS",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "TACTICAL"
+    ],
+    "possibleCastPositions": [
+      3
+    ],
+    "possibleTargetPositions": [
+      1,2
+    ],
+    "manaCost": 1,
+    "maxCd": 3,
+    "effects": [
+      {
+        "className": "game.effects.status.Guarded"
+      }
+    ]
+  },
+  "S_ForThePeople": {
+    "name": "For the People",
+    "className": "game.skills.heroes.marximus.S_ForThePeople",
+    "description": "Get Advantage and Recovering 3. Red Dwarf ? Gain Immunity 2.",
+    "targetType": "SELF",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "TACTICAL"
+    ],
+    "possibleCastPositions": [
+      0,1,2,3
+    ],
+    "manaCost": 2,
+    "maxCd": 3,
+    "effects": [
+      {
+        "className": "game.effects.status.Advantage"
+      },
+      {
+        "className": "game.effects.status.Recovering",
+        "turns": 3
+      },
+      {
+        "className": "game.effects.status.Immunity",
+        "turns": 2,
+        "condition": {
+          "effectName": "RedDwarf",
+          "trigger": "ARENA"
+        }
+      }
+    ]
+  },
+  "S_RedRoar": {
+    "name": "Red Roar",
+    "className": "game.skills.heroes.marximus.S_RedRoar",
+    "description": "Give Disadvantage. All allies gain Flawless 1. Advantage ? All other allies get Advantage 1.",
+    "targetType": "ALL_TARGETS",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "TACTICAL"
+    ],
+    "possibleCastPositions": [
+      0,1,2,3
+    ],
+    "possibleTargetPositions": [
+      4,5,6,7
+    ],
+    "manaCost": 2,
+    "maxCd": 5,
+    "effects": [
+      {
+        "className": "game.effects.status.Disadvantage"
+      }
+    ]
   }
 }

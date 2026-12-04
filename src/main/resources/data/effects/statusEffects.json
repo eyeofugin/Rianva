@@ -275,13 +275,15 @@
     ],
     "subscriptions": [
       {
-        "topicName": "END_OF_TURN",
-        "methodName": "endOfTurn",
-        "trigger": {}
+        "topicName": "ON_DAMAGE",
+        "methodName": "onDamage",
+        "trigger": {
+          "targetHeroReference": "SAME"
+        }
       },
       {
         "topicName": "STAT_CHANGE_MULT",
-        "methodName": "statChangeMult",
+        "methodName": "statChange",
         "trigger": {
           "targetHeroReference": "SAME",
           "stats": {
@@ -293,6 +295,7 @@
     ],
     "keyValues": {
       "MaxStacks": 3,
+      "MaxStackDmgPercentage": 25,
       "Percentage": 25
     },
     "negates": ["Frost"]

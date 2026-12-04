@@ -1,0 +1,143 @@
+{
+  "S_PlantCrops": {
+    "name": "Plant Crops",
+    "className": "game.skills.heroes.wielder.S_PlantCrops",
+    "description": "Whenever you leave a field, create Recovering Field 1 there.",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "PASSIVE"
+    ],
+    "subscriptions": [
+      {
+        "topicName": "ON_LEAVE",
+        "methodName": "onLeave",
+        "trigger": {
+          "targetHeroReference": "SAME"
+        }
+      }
+    ]
+  },
+  "S_CurvedBlade": {
+    "name": "Curved Blade",
+    "className": "game.skills.heroes.wielder.S_CurvedBlade",
+    "description": "Target Disadvantage ? Give Bleeding 1.",
+    "targetType": "SINGLE",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "PRIMARY"
+    ],
+    "accuracy": 95,
+    "damageMode": "PHYSICAL",
+    "dmgMultipliers": [
+      {
+        "prof": "BODY",
+        "percentage": 0.3
+      }
+    ],
+    "effects": [
+      {
+        "className": "game.effects.status.Bleeding",
+        "condition": {
+          "trigger": "TARGET",
+          "effectName": "Bleeding"
+        }
+      }
+    ],
+    "possibleCastPositions": [
+      3
+    ],
+    "possibleTargetPositions": [
+      4,5
+    ]
+  },
+  "S_FeedThePeople": {
+    "name": "Feed the People",
+    "className": "game.skills.heroes.wielder.S_FeedThePeople",
+    "description": "Give 1 Energy.",
+    "targetType": "SINGLE_OTHER",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "PRIMARY"
+    ],
+    "possibleCastPositions": [
+      0,1,3
+    ],
+    "possibleTargetPositions": [
+      2,3
+    ],
+    "healMultipliers": [
+      {
+        "prof": "MIND",
+        "percentage": 0.2
+      }
+    ],
+    "targetResources": [
+      {
+        "resource": "Energy",
+        "amount": 1
+      }
+    ]
+  },
+  "S_Sow": {
+    "name": "Sow",
+    "className": "game.skills.heroes.wielder.S_Sow",
+    "description": "Cool down 1 each ally behind you. Back 3.",
+    "targetType": "SELF",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "TACTICAL"
+    ],
+    "move": -3,
+    "possibleCastPositions": [
+      1,2,3
+    ],
+    "manaCost": 4
+  },
+  "S_Reap": {
+    "name": "Reap",
+    "className": "game.skills.heroes.wielder.S_Reap",
+    "description": "Heal. Target on field ? cleanse.",
+    "targetType": "SINGLE_OTHER",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "TACTICAL"
+    ],
+    "possibleCastPositions": [
+      0,1
+    ],
+    "possibleTargetPositions": [
+      0,1,2,3
+    ],
+    "manaCost": 3,
+    "healMultipliers": [
+      {
+        "prof": "MIND",
+        "percentage": 0.3
+      }
+    ]
+  },
+  "S_RedHarvest": {
+    "name": "Red Harvest",
+    "className": "game.skills.heroes.wielder.S_RedHarvest",
+    "description": "Hit twice. Forward 3. Give Disadvantage.",
+    "targetType": "ALL_TARGETS",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "TACTICAL"
+    ],
+    "possibleCastPositions": [
+      0,1,2,3
+    ],
+    "possibleTargetPositions": [
+      5,6
+    ],
+    "countsAsHits": 2,
+    "move": 3,
+    "maxCd": 5,
+    "effects": [
+      {
+        "className": "game.effects.status.Disadvantage"
+      }
+    ]
+  }
+}

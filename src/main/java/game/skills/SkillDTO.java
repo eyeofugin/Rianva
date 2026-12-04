@@ -19,8 +19,6 @@ public class SkillDTO {
   public List<AiSkillTag> aiTags = new ArrayList<>();
   public TargetType targetType;
   public DamageMode damageMode;
-  public DamageType damageType;
-  public DamageType staticDamageType;
   public DamageMode staticDamageMode;
   public double lifeSteal = 0.0;
 
@@ -43,6 +41,7 @@ public class SkillDTO {
   public Integer heal = 0;
   public Integer shield = 0;
   public Integer lethality = 0;
+  public Integer coolDown = 0;
 
   public Integer push = 0;
   public Integer pull = 0;

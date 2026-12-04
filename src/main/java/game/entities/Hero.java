@@ -22,8 +22,6 @@ import game.libraries.*;
 import game.effects.status.*;
 import game.objects.Equipment;
 import game.skills.Skill;
-import game.skills.legacy.trees.genericskills.S_Boots;
-import game.skills.legacy.trees.genericskills.S_Skip;
 import game.skills.logic.*;
 import utils.CollectionUtils;
 import utils.MyMaths;
@@ -144,15 +142,15 @@ public class Hero extends GUIElement {
   }
 
   private void addGenericSkills() {
-    this.addSkill(new S_Boots());
+//    this.addSkill(new S_Boots());
 //    this.addSkill(new S_Skip());
   }
 
   public void resetResources() {
-    this.stats.put(Stat.LIFE, this.stats.get(Stat.VITALITY) * 3);
+    this.stats.put(Stat.LIFE, this.stats.get(Stat.LIFE));
     this.stats.put(Stat.CURRENT_LIFE, this.stats.get(Stat.LIFE));
     this.stats.put(Stat.CURRENT_ENERGY, this.stats.get(Stat.ENERGY));
-    this.stats.put(Stat.ENERGY_REGAIN, this.stats.getOrDefault(Stat.FOCUS, 0) / 10);
+    this.stats.put(Stat.FOCUS, this.stats.getOrDefault(Stat.FOCUS, 0));
   }
 
   public void leaveArena() {
@@ -160,7 +158,7 @@ public class Hero extends GUIElement {
     this.effects.forEach(Effect::removeFromHero);
     this.equipments.forEach(Equipment::reset);
     this.equipments.forEach(Equipment::removeSubscriptions);
-    this.skills.removeIf(s -> s instanceof S_Boots || s instanceof S_Skip);
+//    this.skills.removeIf(s -> s instanceof S_Boots || s instanceof S_Skip);
     this.skills.forEach(Skill::reset);
     this.skills.forEach(Skill::removeSubscriptions);
   }
@@ -281,34 +279,26 @@ public class Hero extends GUIElement {
 
   protected Map<Stat, Integer> statBase() {
     Map<Stat, Integer> base = new HashMap<>();
-    base.put(Stat.MIND, 0);
-    base.put(Stat.BODY, 0);
-    base.put(Stat.DEXTERITY, 0);
-    base.put(Stat.VITALITY, 0);
-
-    // ResourceStats
-    base.put(Stat.CURRENT_LIFE, 0);
-    base.put(Stat.LIFE_REGAIN, 0);
-
-    base.put(Stat.ENERGY, 0);
-    base.put(Stat.CURRENT_ENERGY, 0);
-
-    //        base.put(Stat.MAX_ACTION, 3);
-    //        base.put(Stat.CURRENT_ACTION, 3);
-
-    base.put(Stat.CRIT_CHANCE, 0);
-    base.put(Stat.LETHALITY, 0);
-    base.put(Stat.DODGE, 0);
-    base.put(Stat.SHIELD, 0);
-
-    base.put(Stat.ARMOR, 0);
-    base.put(Stat.HEAT_RESIST, 0);
-    base.put(Stat.COLD_RESIST, 0);
-    base.put(Stat.LIGHT_RESIST, 0);
-    base.put(Stat.DARK_RESIST, 0);
-    base.put(Stat.TOX_RESIST, 0);
-    base.put(Stat.MENTAL_RESIST, 0);
-    base.put(Stat.SHOCK_RESIST, 0);
+//    base.put(Stat.MIND, 0);
+//    base.put(Stat.BODY, 0);
+//    base.put(Stat.DEXTERITY, 0);
+//
+//    // ResourceStats
+//    base.put(Stat.CURRENT_LIFE, 0);
+//
+//    base.put(Stat.ENERGY, 0);
+//    base.put(Stat.CURRENT_ENERGY, 0);
+//
+//    //        base.put(Stat.MAX_ACTION, 3);
+//    //        base.put(Stat.CURRENT_ACTION, 3);
+//
+//    base.put(Stat.CRIT_CHANCE, 0);
+//    base.put(Stat.LETHALITY, 0);
+//    base.put(Stat.DODGE, 0);
+//    base.put(Stat.SHIELD, 0);
+//
+//    base.put(Stat.ARMOR, 0);
+//    base.put(Stat.ENDURANCE, 0);
 
     return base;
   }
@@ -500,13 +490,10 @@ public class Hero extends GUIElement {
     Utils.addStats(this.stats, this.heroClass.statsIncrease, -1);
   }
 
-  public int getDefense(DamageType dt) {
+  public int getDefense(DamageMode dm) {
     Logger.logLn("getDefense()");
-    Stat defenseStat = Utils.getDefenseStatForDt(dt);
-    if (defenseStat == Stat.ARMOR) {
-      return getStat(defenseStat) * 10 + MyMaths.percentageOf(10, getStat(Stat.BODY));
-    }
-    return getStat(defenseStat) + getStat(Stat.ARMOR);
+    Stat defenseStat = Utils.getDefenseStatForDt(dm);
+    return getStat(defenseStat);
   }
   public int getStat(Stat stat) {
     Logger.logLn("getStat(" + stat.getTranslationString() + ")");
@@ -650,10 +637,8 @@ public class Hero extends GUIElement {
 
   public void regain() {
     Logger.logLn("regain()");
-    int heal = getStat(Stat.LIFE_REGAIN);
-    heal(heal, this, null, null, null, true);
     if (this.secondaryResource != null && this.secondaryResource.equals(Stat.ENERGY)) {
-      energy(this.getStat(Stat.ENERGY_REGAIN), this, null, null, null, true);
+      energy(this.getStat(Stat.FOCUS), this, null, null, null, true);
     }
   }
 
@@ -717,42 +702,36 @@ public class Hero extends GUIElement {
     if (getEffectFailure(effect, caster, skill)) {
       return;
     }
-    if (effect instanceof Cleanse) {
-      this.removeNegativeEffects();
-    }else if (effect instanceof Debuff) {
-      this.removePositiveEffects();
+    boolean added = false;
+    boolean newlyAdded = false;
+    if (effect.negates != null) {
+      boolean negates = this.effects.stream().anyMatch(e -> effect.negates.contains(e.name));
+      if (negates) {
+        effect.negates.forEach(this::removeEffectByName);
+        added = true;
+      }
     } else {
-      boolean added = false;
-      boolean newlyAdded = false;
-      if (effect.negates != null) {
-        boolean negates = this.effects.stream().anyMatch(e -> effect.negates.contains(e.name));
-        if (negates) {
-          effect.negates.forEach(this::removeEffectByName);
-          added = true;
-        }
-      } else {
-        for (Effect effectHave : effects) {
-          if (effectHave.getClass().equals(effect.getClass())) {
-            if (effect.stackable) {
-              added = true;
-              newlyAdded = true;
-              effectHave.addStacks(effect.stacks);
-            } else {
-              effectHave.turns += effect.turns;
-              added = true;
-            }
+      for (Effect effectHave : effects) {
+        if (effectHave.getClass().equals(effect.getClass())) {
+          if (effect.stackable) {
+            added = true;
+            newlyAdded = true;
+            effectHave.addStacks(effect.stacks);
+          } else {
+            effectHave.turns += effect.turns;
+            added = true;
           }
         }
       }
-      if (!added && this.effects.size() != 12) {
-        effect.origin = caster;
-        effect.hero = this;
-        this.effects.add(effect);
-        effect.addSubscriptions();
-        newlyAdded = true;
-      }
-      trigger_effectAdded(effect, caster, skill, newlyAdded);
     }
+    if (!added && this.effects.size() != 12) {
+      effect.origin = caster;
+      effect.hero = this;
+      this.effects.add(effect);
+      effect.addSubscriptions();
+      newlyAdded = true;
+    }
+    trigger_effectAdded(effect, caster, skill, newlyAdded);
     this.arena.logCard.addToLog(
         this.getName()
             + " received "
@@ -767,19 +746,9 @@ public class Hero extends GUIElement {
       Logger.logLn("Failed: Immunity.");
       return true;
     }
-    if (isResisted(effect, caster)) {
-      Logger.logLn("Failed: Resisted.");
-      return true;
-    }
     return trigger_effectFailure(effect, caster, skill);
   }
 
-  private boolean isResisted(Effect effect, Hero caster) {
-    if (caster.isAlly(this)) {
-      return false;
-    }
-    return MyMaths.success(MyMaths.getEffectResistChance(this, effect));
-  }
 
   public boolean hasPermanentEffect(String name) {
     return effects.stream().anyMatch(e -> e.name.equals(name));
@@ -1012,6 +981,17 @@ public class Hero extends GUIElement {
     addResource(resource, max, amount, this, null, null, null, false);
   }
 
+  public void coolDown(int amount) {
+    List<Skill> cdSkills = skills.stream()
+            .filter(s -> s.getCurrentCd() > 0)
+            .toList();
+    if (cdSkills.isEmpty()) {
+      return;
+    }
+    int random = MyMaths.randomFromTo(0, cdSkills.size()-1);
+    cdSkills.get(random).changeCurrentCdBy(-1 * amount);
+  }
+
 
   public void percentageEnergy(int percentage, Hero caster, Skill skill, Effect effect, Equipment equipment, boolean regen) {
     int nrg = MyMaths.percentageOf(percentage, this.getStat(Stat.ENERGY));
@@ -1053,7 +1033,6 @@ public class Hero extends GUIElement {
 
   public int percentageDamage(
       double percentageDamage,
-      DamageType damageType,
       DamageMode mode,
       Hero caster,
       Skill skill,
@@ -1061,12 +1040,11 @@ public class Hero extends GUIElement {
       Equipment equipment,
       int lethality) {
     int damage = MyMaths.percentageOf(percentageDamage, this.getStat(Stat.LIFE));
-    return damage(damage, damageType, mode, caster, skill, effect, equipment, lethality);
+    return damage(damage, mode, caster, skill, effect, equipment, lethality);
   }
 
   public int damage(
       int damage,
-      DamageType damageType,
       DamageMode mode,
       Hero caster,
       Skill skill,
@@ -1074,9 +1052,9 @@ public class Hero extends GUIElement {
       Equipment equipment,
       int lethality) {
 
-    damage = trigger_dmgChanges(damage, damageType, mode, caster, skill, effect, equipment);
+    damage = trigger_dmgChanges(damage, mode, caster, skill, effect, equipment);
     Logger.logLn("raw damage " + damage);
-    int def = MyMaths.calculateDefense(damageType, this);
+    int def = MyMaths.calculateDefense(mode, this);
     def = Math.max(0, def - lethality);
     Logger.logLn("def " + def);
     int result = MyMaths.getDamage(damage, def);
@@ -1105,17 +1083,17 @@ public class Hero extends GUIElement {
     this.arena.logCard.addToLog(this.getName() + " was dealt " + result + " damage.");
     addResource(Stat.CURRENT_LIFE, Stat.LIFE, -1 * result, caster, skill, effect, equipment, false);
     if (DamageMode.PHYSICAL.equals(mode)) {
-      trigger_onHit(result, dmgToShield, damageType, skill, caster);
-      trigger_onDamage(result, dmgToShield, damageType, mode, skill, effect, caster);
+      trigger_onHit(result, dmgToShield, skill, caster);
+      trigger_onDamage(result, dmgToShield, mode, skill, effect, caster);
     } else {
-      trigger_onDamage(result, dmgToShield, damageType, mode, skill, effect, caster);
+      trigger_onDamage(result, dmgToShield, mode, skill, effect, caster);
     }
     return result;
   }
 
   public int simulateDamageInPercentages(
-      Hero caster, int damage, DamageType type, DamageMode mode, int lethality, Skill skill) {
-    damage = trigger_dmgChanges(damage, type, mode, caster, skill, null, null);
+      Hero caster, int damage, DamageMode mode, int lethality, Skill skill) {
+    damage = trigger_dmgChanges(damage, mode, caster, skill, null, null);
     int def = getStat(Stat.ARMOR);
     int result = MyMaths.getDamage(damage, def);
     return result * 100 / this.stats.get(Stat.LIFE);
@@ -1178,7 +1156,6 @@ public class Hero extends GUIElement {
   public void trigger_onHit(
           int dmg,
           int shieldDmg,
-          DamageType type,
           Skill skill,
           Hero caster) {
     ConnectionPayload ConnectionPayload =
@@ -1186,7 +1163,6 @@ public class Hero extends GUIElement {
                     .setTarget(this)
                     .setCaster(caster)
                     .setSkill(skill)
-                    .setDamageType(type)
                     .setDmg(dmg)
                     .setShieldDmg(shieldDmg);
     Connector.fireTopic(Connector.ON_HIT, ConnectionPayload);
@@ -1194,7 +1170,6 @@ public class Hero extends GUIElement {
   public void trigger_onDamage(
       int dmg,
       int shieldDmg,
-      DamageType type,
       DamageMode mode,
       Skill skill,
       Effect effect,
@@ -1205,7 +1180,6 @@ public class Hero extends GUIElement {
             .setCaster(caster)
             .setSkill(skill)
             .setEffect(effect)
-            .setDamageType(type)
             .setDamageMode(mode)
             .setDmg(dmg)
             .setShieldDmg(shieldDmg);
@@ -1302,7 +1276,6 @@ public class Hero extends GUIElement {
 
   public int trigger_dmgChanges(
       int dmg,
-      DamageType damageType,
       DamageMode mode,
       Hero caster,
       Skill skill,
@@ -1315,7 +1288,6 @@ public class Hero extends GUIElement {
             .setSkill(skill)
             .setEffect(effect)
             .setEquipment(equipment)
-            .setDamageType(damageType)
             .setDamageMode(mode)
             .setDmg(dmg)
             .setSimulate(false);

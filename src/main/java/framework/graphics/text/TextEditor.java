@@ -153,13 +153,11 @@ public class TextEditor {
     symbols.put("?", Symbol.questionMarkx8);
     symbols.put(Stat.CURRENT_ENERGY.getIconKey(), Symbol.mana);
     symbols.put(Stat.ENERGY.getIconKey(), Symbol.mana);
-    symbols.put(Stat.ENERGY_REGAIN.getIconKey(), Symbol.manaregain);
+    symbols.put(Stat.FOCUS.getIconKey(), Symbol.manaregain);
     symbols.put(TURN_KEY, Symbol.turn);
     symbols.put(TURN_CD_KEY, Symbol.turnCD);
-    symbols.put(Stat.VITALITY.getIconKey(), Symbol.life);
     symbols.put(Stat.LIFE.getIconKey(), Symbol.life);
     symbols.put(Stat.CURRENT_LIFE.getIconKey(), Symbol.life);
-    symbols.put(Stat.LIFE_REGAIN.getIconKey(), Symbol.liferegain);
     symbols.put(Stat.MIND.getIconKey(), Symbol.magic);
     symbols.put(Stat.BODY.getIconKey(), Symbol.force);
     symbols.put(Stat.DEXTERITY.getIconKey(), Symbol.speed);
@@ -168,13 +166,6 @@ public class TextEditor {
     symbols.put(Stat.DODGE.getIconKey(), Symbol.evasion);
     symbols.put(Stat.LETHALITY.getIconKey(), Symbol.lethality);
     symbols.put(Stat.ARMOR.getIconKey(), Symbol.normalRes);
-    symbols.put(Stat.HEAT_RESIST.getIconKey(), Symbol.heatRes);
-    symbols.put(Stat.COLD_RESIST.getIconKey(), Symbol.coldRes);
-    symbols.put(Stat.LIGHT_RESIST.getIconKey(), Symbol.lightRes);
-    symbols.put(Stat.DARK_RESIST.getIconKey(), Symbol.darkRes);
-    symbols.put(Stat.MENTAL_RESIST.getIconKey(), Symbol.mindRes);
-    symbols.put(Stat.TOX_RESIST.getIconKey(), Symbol.toxRes);
-    symbols.put(Stat.SHOCK_RESIST.getIconKey(), Symbol.shockRes);
     symbols.put("FTT", Symbol.friendTarget);
     symbols.put("ETT", Symbol.enemyTarget);
     symbols.put("OTT", Symbol.otherTarget);

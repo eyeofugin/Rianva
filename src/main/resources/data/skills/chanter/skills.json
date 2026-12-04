@@ -1,0 +1,128 @@
+{
+  "S_Chanter": {
+    "name": "Chanter",
+    "className": "game.skills.heroes.chanter.S_Chanter",
+    "description": "Target an ally ? Energy chance to give Advantage.",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "PASSIVE"
+    ],
+    "subscriptions": [
+      {
+        "topicName": "ON_SINGLE_TARGET",
+        "methodName": "onSingleTarget",
+        "trigger": {
+          "casterHeroReference": "SAME",
+          "targetHeroReference": "ALLY"
+        }
+      }
+    ]
+  },
+  "S_DebateMagic": {
+    "name": "Debate Magic",
+    "className": "game.skills.heroes.chanter.S_DebateMagic",
+    "description": "Red Dwarf ? Give Disadvantage.",
+    "targetType": "SINGLE",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "PRIMARY"
+    ],
+    "accuracy": 90,
+    "damageMode": "MAGICAL",
+    "dmgMultipliers": [
+      {
+        "prof": "MIND",
+        "percentage": 0.3
+      }
+    ],
+    "effects": [
+      {
+        "className": "game.effects.status.Disadvantage",
+        "condition": {
+          "effectName": "RedDwarf",
+          "trigger": "ARENA"
+        }
+      }
+    ],
+    "possibleCastPositions": [
+      2,3
+    ],
+    "possibleTargetPositions": [
+      4,5,6,7
+    ]
+  },
+  "S_MaterialistStance": {
+    "name": "Materialist Stance",
+    "className": "game.skills.heroes.chanter.S_MaterialistStance",
+    "description": "Give Flawless 1. Red Dwarf ? Give 1 Energy",
+    "targetType": "SINGLE_OTHER",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "PRIMARY"
+    ],
+    "possibleCastPositions": [
+      0,1
+    ],
+    "possibleTargetPositions": [
+      2,3
+    ],
+    "effects": [
+      {
+        "className": "game.effects.status.Flawless",
+        "turns": 1
+      }
+    ]
+  },
+  "S_RedSunRising": {
+    "name": "Red Sun Rising",
+    "className": "game.skills.heroes.chanter.S_RedSunRising",
+    "description": "Summon Red Dwarf 5. TODO The enemy cannot summon Arena effects for 2 turns.",
+    "targetType": "ARENA",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "TACTICAL"
+    ],
+    "possibleCastPositions": [
+      0,1
+    ],
+    "manaCost": 3,
+    "maxCd": 2,
+    "globalEffect": {
+      "className": "game.effects.globals.RedDwarf",
+      "turns": 5
+    }
+  },
+  "S_TeachTheTheory": {
+    "name": "Teach the Theory",
+    "className": "game.skills.heroes.chanter.S_TeachTheTheory",
+    "description": "Cool down 1. Red Dwarf ? Cleanse.",
+    "targetType": "ALL_TARGETS",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "TACTICAL"
+    ],
+    "possibleCastPositions": [
+      0,1
+    ],
+    "possibleTargetPositions": [
+      2,3
+    ],
+    "coolDown": 1,
+    "manaCost": 4
+  },
+  "S_Enlightenment": {
+    "name": "Enlightenment",
+    "className": "game.skills.heroes.chanter.S_Enlightenment",
+    "description": "Give adjacent allies 1 Energy and Cool down 1. Red Dwarf ? Give them also an extra turn.",
+    "targetType": "SELF",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "TACTICAL"
+    ],
+    "possibleCastPositions": [
+      0,1,2,3
+    ],
+    "maxCd": 2,
+    "manaCost": 5
+  }
+}

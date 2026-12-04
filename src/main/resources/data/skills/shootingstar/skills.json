@@ -1,0 +1,168 @@
+{
+  "S_ShootingStar": {
+    "name": "Shooting Star",
+    "description": "Whenever you target someone with Disadvantage ? Cool down 2 on yourself.",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "PASSIVE"
+    ],
+    "subscriptions": [
+      {
+        "topicName": "ON_SINGLE_TARGET",
+        "methodName": "onSingleTarget",
+        "trigger": {
+          "casterHeroReference": "SAME",
+          "effects": {
+            "boolLogic": "SOME_OF",
+            "objects": [
+              "Disadvantage"
+            ]
+          }
+        }
+      }
+    ],
+    "keyValues": {
+      "Cooldown": 2
+    }
+  },
+  "S_BajonetSlash": {
+    "name": "Bajonet Slash",
+    "className": "game.skills.heroes.shootingstar.S_BajonetSlash",
+    "description": "Give Bleeding 1.",
+    "targetType": "SINGLE",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "PRIMARY"
+    ],
+    "accuracy": 100,
+    "damageMode": "PHYSICAL",
+    "dmgMultipliers": [
+      {
+        "prof": "BODY",
+        "percentage": 0.3
+      }
+    ],
+    "effects": [
+      {
+        "className": "game.effects.status.Bleeding",
+        "turns": 1
+      }
+    ],
+    "possibleCastPositions": [
+      3
+    ],
+    "possibleTargetPositions": [
+      4
+    ]
+  },
+  "S_SniperShot": {
+    "name": "Sniper Shot",
+    "className": "game.skills.heroes.shootingstar.S_SniperShot",
+    "description": " ",
+    "targetType": "SELF",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "PRIMARY"
+    ],
+    "critChance": 40,
+    "possibleCastPositions": [
+      0,1
+    ],
+    "possibleTargetPositions": [
+      4,5,6
+    ],
+    "dmgMultipliers": [
+      {
+        "prof": "BODY",
+        "percentage": 0.3
+      }
+    ]
+  },
+  "S_RetreatingFire": {
+    "name": "Retreating Fire",
+    "className": "game.skills.heroes.shootingstar.S_RetreatingFire",
+    "description": "Back 2.",
+    "targetType": "ALL_TARGETS",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "TACTICAL"
+    ],
+    "possibleCastPositions": [
+      1,2,3
+    ],
+    "possibleTargetPositions": [
+      4,5
+    ],
+    "dmgMultipliers": [
+      {
+        "prof": "BODY",
+        "percentage": 0.3
+      }
+    ],
+    "accuracy": 80,
+    "manaCost": 1,
+    "maxCd": 2,
+    "move": -2
+  },
+  "S_Unload": {
+    "name": "Unload",
+    "className": "game.skills.heroes.shootingstar.S_Unload",
+    "description": "No Red Dwarf ? Stun self.",
+    "targetType": "ALL_TARGETS",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "TACTICAL"
+    ],
+    "possibleCastPositions": [
+      0,1
+    ],
+    "possibleTargetPositions": [
+      4,5,6,7
+    ],
+    "dmgMultipliers": [
+      {
+        "prof": "BODY",
+        "percentage": 0.3
+      }
+    ],
+    "accuracy": 75,
+    "manaCost": 2,
+    "maxCd": 5,
+    "casterEffects": [
+      {
+        "className": "game.effects.status.Stunned",
+        "condition": {
+          "effectName": "RedDwarf",
+          "trigger": "ARENA",
+          "hasCheck": false
+        }
+      }
+    ]
+  },
+  "S_SovjetSalve": {
+    "name": "Sovjet Salve",
+    "className": "game.skills.heroes.shootingstar.S_SovjetSalve",
+    "description": "Hit twice. Body % chance to give Disadvantage.",
+    "targetType": "ALL_TARGETS",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "TACTICAL"
+    ],
+    "possibleCastPositions": [
+      0,1
+    ],
+    "possibleTargetPositions": [
+      4,5
+    ],
+    "accuracy": 85,
+    "maxCd": 3,
+    "effects": [
+      {
+        "className": "game.effects.status.Disadvantage",
+        "condition": {
+          "successByCasterStat": "BODY"
+        }
+      }
+    ]
+  }
+}

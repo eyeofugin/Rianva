@@ -44,9 +44,7 @@ public class Skill implements
   public List<AiSkillTag> aiTags = new ArrayList<>();
 
   protected TargetType targetType = TargetType.SINGLE;
-  protected DamageType damageType = null;
   protected DamageMode damageMode = null;
-  protected DamageType staticDamageType = null;
   protected DamageMode staticDamageMode = null;
   protected Double lifeSteal = 0.0;
   protected List<Effect> effects = new ArrayList<>();
@@ -70,6 +68,7 @@ public class Skill implements
   protected Boolean moveTo = false;
   public Integer push = 0;
   protected Integer pull = 0;
+  protected Integer coolDown = 0;
 
   public int[] possibleTargetPositions = new int[0];
   public int[] possibleCastPositions = new int[0];
@@ -143,10 +142,8 @@ public class Skill implements
     this.staticDmgTargets = dto.staticDmgTargets;
     this.staticDmg = dto.staticDmg;
     this.staticDamageMode = dto.staticDamageMode;
-    this.staticDamageType = dto.staticDamageType;
     this.staticDmgMultipliers = dto.staticDmgMultipliers;
     this.targetType = dto.targetType;
-    this.damageType = dto.damageType;
     this.damageMode = dto.damageMode;
     this.lifeSteal = dto.lifeSteal;
     this.targetResources = dto.targetResources;
@@ -169,6 +166,7 @@ public class Skill implements
     this.shield = dto.shield;
     this.countAsHits = dto.countsAsHits;
     this.lethality = dto.lethality;
+    this.coolDown = dto.coolDown;
     this.move = dto.move;
     this.moveTo = dto.moveTo;
     this.cannotMiss = dto.cannotMiss;
@@ -321,14 +319,13 @@ public class Skill implements
     Logger.logLn("resolve()");
     // init action summary
     this.trigger_onTarget();
+    oncePerActivationEffect();
     if (this.targetType.equals(TargetType.ARENA)) {
       this.hero.arena.setGlobalEffect(this.globalEffect);
       this.applySkillEffects(this.hero);
     } else {
-      oncePerActivationEffect();
       this.trigger_changeTargets();
       for (Hero arenaTarget : targets) {
-
         this.trigger_onSingleTarget(arenaTarget);
         if (this.targetType.equals(TargetType.SELF)
             || this.targetType.equals(TargetType.SINGLE_OTHER)
@@ -382,7 +379,7 @@ public class Skill implements
         this.trigger_onCrit(target, this);
       }
       if (dmgPerHit > 0) {
-        int dmgDone = target.damage(dmgPerHit, this.damageType, this.damageMode, this.hero, this, null, null, lethality);
+        int dmgDone = target.damage(dmgPerHit, this.damageMode, this.hero, this, null, null, lethality);
         if (this.lifeSteal > 0) {
           this.hero.heal(MyMaths.percentageOf(lifeSteal, dmgDone), this.hero, this, null, this.equipment, false);
         }
@@ -434,7 +431,7 @@ public class Skill implements
       staticDmgTargets.forEach(i -> {
         Hero staticTarget = this.hero.arena.getAtPosition(convertTargetPos(i));
         int dmg = getStaticDmgWithMult(staticTarget);
-        staticTarget.damage(dmg, staticDamageType, staticDamageMode, this.hero, this, null, this.equipment, 0);
+        staticTarget.damage(dmg, staticDamageMode, this.hero, this, null, this.equipment, 0);
       });
     }
     for (Effect effect : this.effects) {
@@ -448,6 +445,9 @@ public class Skill implements
     }
     target.addSkillResources(this.targetResources, this, this.hero, this.equipment);
     this.hero.addSkillResources(this.casterResources, this, this.hero, this.equipment);
+    if (coolDown != 0) {
+      target.coolDown(coolDown);
+    }
     // action summary add all effects
   }
 
@@ -551,13 +551,15 @@ public class Skill implements
 
   public void trigger_onTarget() {
     ConnectionPayload pl = new ConnectionPayload()
-            .setSkill(this);
+            .setSkill(this)
+            .setCaster(this.hero);
     Connector.fireTopic(Connector.ON_TARGET, pl);
   }
   public void trigger_onSingleTarget(Hero target) {
     ConnectionPayload pl = new ConnectionPayload()
             .setSkill(this)
-            .setTarget(target);
+            .setTarget(target)
+            .setCaster(this.hero);
     Connector.fireTopic(Connector.ON_SINGLE_TARGET, pl);
   }
 
@@ -712,6 +714,9 @@ public class Skill implements
     return baseHeal + multiplierBonus;
   }
 
+  public void addLifeSteal(int amount) {
+    this.lifeSteal += amount;
+  }
   public int getHeal(Hero target) {
     return MyMaths.getLevelStat(heal, this.hero.getLevel());
   }
@@ -751,10 +756,6 @@ public class Skill implements
     String[] nameSplit = this.getClass().getName().split("\\.");
     return nameSplit[nameSplit.length - 1];
   }
-  public DamageType getDamageType() {
-    return damageType;
-  }
-
   public Integer getMove() {
     return move;
   }
@@ -1043,7 +1044,6 @@ public class Skill implements
     to.dodgeCost = from.dodgeCost;
     to.accuracy = from.accuracy;
     to.critChance = from.critChance;
-    to.damageType = from.damageType;
     to.damageMode = from.damageMode;
     to.dmg = from.dmg;
     to.heal = from.heal;

@@ -6,6 +6,7 @@ import game.effects.status.Dazed;
 import game.effects.status.Immobile;
 import game.effects.status.Stunned;
 import game.entities.Hero;
+import game.skills.logic.DamageMode;
 import game.skills.logic.DamageType;
 import game.skills.logic.Stat;
 
@@ -141,25 +142,17 @@ public class MyMaths {
     return randomInt;
   }
 
-  public static int calculateDefense(DamageType dt, Hero hero) {
-    if (DamageType.NORMAL.equals(dt)) {
-      return 5 * hero.getStat(Stat.ARMOR) + MyMaths.percentageOf(5, hero.getStat(Stat.BODY));
+  public static int calculateDefense(DamageMode dm, Hero hero) {
+    if (DamageMode.MAGICAL.equals(dm)) {
+      hero.getStat(Stat.ARMOR);
     }
-    return hero.getStat(Utils.getDefenseStatForDt(dt)) + hero.getStat(Stat.ARMOR);
+    return hero.getStat(Stat.ENDURANCE);
   }
 
-  public static int getEffectResistChance(Hero hero, Effect effect) {
-    DamageType damageType = effect.damageType;
-    if (damageType == DamageType.NORMAL) {
-      hero.getDefense(damageType);
+
+    public static int randomFromTo(int i, int i1) {
+      Random rand = new Random();
+      return rand.nextInt(i, i1 + 1);
     }
-    if (damageType != null) {
-      return hero.getDefense(damageType) + percentageOf(10, hero.getStat(Stat.MIND));
-    }
-    if (effect instanceof Dazed || effect instanceof Immobile || effect instanceof Stunned) {
-      return percentageOf(20, hero.getStat(Stat.DEXTERITY));
-    }
-    return 0;
-  }
 }
 

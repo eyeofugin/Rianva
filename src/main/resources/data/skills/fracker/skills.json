@@ -1,0 +1,137 @@
+{
+  "S_Fracker": {
+    "name": "Fracker",
+    "className": "game.skills.heroes.fracker.S_Fracker",
+    "description": "Whenever Enemy gets Frost: Get 1 Consumption.",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "PASSIVE"
+    ],
+    "subscriptions": [
+      {
+        "topicName": "EFFECT_ADDED",
+        "methodName": "onEffectAdded",
+        "trigger": {
+          "effects": {
+            "boolLogic": "ANY_OF",
+            "objects": [
+              "Frost"
+            ]
+          },
+          "targetHeroReference": "ENEMY"
+        }
+      }
+    ]
+  },
+  "S_HeatAbsorb": {
+    "name": "Heat Absorb",
+    "className": "game.skills.heroes.fracker.S_HeatAbsorb",
+    "description": "Current Energy chance to give Frost 1.",
+    "targetType": "SINGLE",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "PRIMARY"
+    ],
+    "accuracy": 90,
+    "damageMode": "MAGICAL",
+    "dmgMultipliers": [
+      {
+        "prof": "MIND",
+        "percentage": 0.3
+      }
+    ],
+    "effects": [
+      {
+        "className": "game.effects.status.Frost",
+        "condition": {
+          "successByCasterStat": "CURRENT_ENERGY"
+        }
+      }
+    ],
+    "possibleCastPositions": [
+      1,2,3
+    ],
+    "possibleTargetPositions": [
+      4,5,6
+    ]
+  },
+  "S_PowerDistribution": {
+    "name": "Power Distribution",
+    "className": "game.skills.heroes.fracker.S_PowerDistribution",
+    "description": "Heal for 5 times Consumption. Consumption >5 ? Cleanse self.",
+    "targetType": "SELF",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "PRIMARY"
+    ],
+    "possibleCastPositions": [
+      0,1,2
+    ]
+  },
+  "S_StarSucker": {
+    "name": "Star Sucker",
+    "className": "game.skills.heroes.fracker.S_StarSucker",
+    "description": "Pull 1. Target loses (Consumption / 2) Energy.",
+    "targetType": "SINGLE",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "TACTICAL"
+    ],
+    "possibleCastPositions": [
+      1,2
+    ],
+    "possibleTargetPositions": [
+      6,7
+    ],
+    "pull": 1,
+    "manaCost": 3,
+    "maxCd": 1
+  },
+  "S_ApproachTheBlackHole": {
+    "name": "Approach of the Black Hole",
+    "className": "game.skills.heroes.fracker.S_ApproachTheBlackHole",
+    "description": "Forward 1. Summon Darkness 5. Darkness ? You have 10% Life steal.",
+    "targetType": "ARENA",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "TACTICAL"
+    ],
+    "move": 1,
+    "globalEffect": {
+      "className": "game.effects.globals.Darkness",
+      "turns": 5
+    },
+    "possibleCastPositions": [
+      0,1,2
+    ],
+    "subscriptions": [
+      {
+        "topicName": "CAST_CHANGE",
+        "methodName": "castChange",
+        "trigger": {
+          "casterHeroReference": "SELF"
+        }
+      }
+    ],
+    "coolDown": 1,
+    "manaCost": 4
+  },
+  "S_HeatExpulsion": {
+    "name": "Heat Expulsion",
+    "className": "game.skills.heroes.fracker.S_HeatExpulsion",
+    "description": "Use up Consumption. Deal damage scaling with Consumption removed this way.",
+    "targetType": "SINGLE",
+    "iconPath": "icons/skills/wingedboots.png",
+    "tags": [
+      "TACTICAL"
+    ],
+    "possibleCastPositions": [
+      2,3
+    ],
+    "possibleTargetPositions": [
+      4,5,6,7
+    ],
+    "maxCd": 2,
+    "manaCost": 5
+  }
+}

@@ -1,0 +1,14 @@
+{
+
+  "Consumption": {
+    "name": "Consumption",
+    "iconString": "CON",
+    "description": "Description",
+    "stackable": true,
+    "durability": "STACK",
+    "type": "HERO",
+    "subTypes": [
+      "BUFF"
+    ]
+  }
+}
